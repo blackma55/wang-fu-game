@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1b7f9e">
+  <meta name="description" content="旺福接魚：拖動灰色胖海豹旺福，接住掉下來的魚，小心粉紅水母！">
+  <title>旺福接魚</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="旺福接魚">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <header id="hud" aria-label="遊戲狀態">
+      <div class="hud-item"><span class="hud-label">分數</span><strong id="score">0</strong></div>
+      <div class="hud-item"><span class="hud-label">愛心</span><strong id="hearts" aria-label="剩餘愛心">♥♥♥</strong></div>
+      <div class="hud-item"><span class="hud-label">最高分</span><strong id="best">0</strong></div>
+      <div class="hud-item"><span class="hud-label">時間</span><strong id="time">45</strong></div>
+      <div class="hud-buttons">
+        <button id="soundBtn" type="button" aria-label="音效開關" title="音效開關">🔊</button>
+        <button id="pauseBtn" type="button" aria-label="暫停" title="暫停">⏸</button>
+      </div>
+    </header>
+
+    <section id="stage">
+      <canvas id="game" aria-label="旺福接魚遊戲畫面。用手指拖動或左右方向鍵移動旺福。"></canvas>
+      <div id="combo" aria-live="polite"></div>
+
+      <div id="overlay" class="overlay">
+        <div class="card">
+          <h1>旺福接魚</h1>
+          <p class="subtitle">拖動胖海豹旺福，接住掉下來的魚！</p>
+          <ul class="rules">
+            <li>🐟 普通魚 <strong>+10 分</strong></li>
+            <li>✨ 金魚 <strong>+30 分</strong></li>
+            <li>🔥 連續接魚有<strong>連擊加倍</strong></li>
+            <li>🪼 粉紅水母會扣 <strong>一顆愛心</strong></li>
+            <li>⏱ 一局 <strong>45 秒</strong>，越後面掉越快</li>
+          </ul>
+          <p id="statsLine" class="stats"></p>
+          <button id="startBtn" class="primary" type="button">開始玩</button>
+          <button id="installBtn" class="secondary" type="button" hidden>安裝到手機主畫面</button>
+          <p class="hint">手機：手指拖動　·　電腦：滑鼠拖動、← → 或 A / D 鍵，空白鍵暫停</p>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="overlay" hidden>
+        <div class="card">
+          <h2>休息一下</h2>
+          <p>旺福正在水面上喘口氣。</p>
+          <button id="resumeBtn" class="primary" type="button">繼續玩</button>
+          <button id="restartBtn" class="secondary" type="button">重新開始</button>
+        </div>
+      </div>
+
+      <div id="overOverlay" class="overlay" hidden>
+        <div class="card">
+          <h2 id="overTitle">時間到！</h2>
+          <p id="finalScore" class="final"></p>
+          <p id="finalStats" class="stats"></p>
+          <button id="againBtn" class="primary" type="button">再玩一局</button>
+          <button id="homeBtn" class="secondary" type="button">回到開始畫面</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

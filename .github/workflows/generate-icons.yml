@@ -1,0 +1,52 @@
+name: Generate PWA icons
+
+# The PNG icons are binary files, so they are not pushed by hand.
+# After every push to main (that touches something other than the icons
+# themselves), this workflow redraws them with tools/generate_icons.py
+# and commits them back, so GitHub Pages can serve a complete PWA.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "icons/**"
+
+permissions:
+  contents: write
+
+# Avoid overlapping runs racing to commit the icons.
+concurrency:
+  group: generate-icons
+  cancel-in-progress: false
+
+jobs:
+  generate-icons:
+    runs-on: ubuntu-latest
+    # Extra guard against loops: never react to our own icon commits.
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install Pillow
+        run: pip install Pillow
+
+      - name: Generate icons
+        run: python tools/generate_icons.py
+
+      - name: Commit icons if they changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icons/icon-192.png icons/icon-512.png icons/icon-maskable-512.png
+          if git diff --cached --quiet; then
+            echo "Icons unchanged; nothing to commit."
+          else
+            git commit -m "Generate PWA icons [skip ci]"
+            git push
+          fi
